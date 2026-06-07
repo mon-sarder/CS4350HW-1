@@ -1,0 +1,28 @@
+CREATE TABLE FLIGHT (
+    FlightN         VARCHAR(10)     PRIMARY KEY,
+    FromCity        VARCHAR(50)     NOT NULL,
+    ToCity          VARCHAR(50)     NOT NULL,
+    Date            DATE            NOT NULL,
+    DepartureTime   TIME            NOT NULL,
+    ArrivalTime     TIME            NOT NULL,
+    CHECK (ArrivalTime > DepartureTime)
+);
+
+CREATE TABLE TICKET (
+    TicketN     INT             PRIMARY KEY,
+    FlightN     VARCHAR(10),
+    Cost        DECIMAL(10,2)   NOT NULL CHECK (Cost > 0),
+    Completed   VARCHAR(3)      DEFAULT NULL CHECK (Completed = 'Yes' OR Completed IS NULL),
+    FOREIGN KEY (FlightN) REFERENCES FLIGHT(FlightN)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE PASSENGER (
+    Name     VARCHAR(50),
+    TicketN  INT,
+    PRIMARY KEY (Name, TicketN),
+    FOREIGN KEY (TicketN) REFERENCES TICKET(TicketN)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
